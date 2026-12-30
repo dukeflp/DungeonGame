@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/spells/fireball.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/fx/fireball.png" id="2_texture"]
+[ext_resource type="AudioStream" path="res://assets/sounds/spell_fire.wav" id="3_cast"]
+[ext_resource type="AudioStream" path="res://assets/sounds/explosion.wav" id="4_explosion"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 0.65, 0.25, 0.45, 1, 0.5, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 40
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Fireball" type="Area2D" groups=["lichter"]]
+collision_layer = 0
+collision_mask = 5
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_texture")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_ball")
+
+[node name="CastSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("3_cast")
+volume_db = -6.0
+autoplay = true
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("4_explosion")
+volume_db = -5.0

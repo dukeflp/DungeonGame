@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/items/heiltrank.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Heiltrank"
+description = "Füllt alle deine Herzen auf."
+texture = ExtResource("2_texture")
+price = 8

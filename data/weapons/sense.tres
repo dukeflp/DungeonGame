@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/weapon_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/weapons/sense.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+damage = 11
+cooldown = 0.42
+reach = 16.0
+special = 3
+display_name = "Sense"
+description = "Mäht alles um dich herum um."
+texture = ExtResource("2_texture")
+rarity = 2
+price = 170

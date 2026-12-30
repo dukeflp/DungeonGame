@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/fx/death_poof.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/fx/smoke.png" id="2_smoke"]
+[ext_resource type="AudioStream" path="res://assets/sounds/monster_die.wav" id="3_sound"]
+
+[node name="DeathPoof" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_smoke")
+hframes = 6
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+bus = &"Effekte"
+stream = ExtResource("3_sound")
+volume_db = -4.0
+autoplay = true

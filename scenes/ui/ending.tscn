@@ -1,0 +1,68 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ending.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="2_theme"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.09, 0.05, 0.12, 1)
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -94.0
+offset_right = 110.0
+offset_bottom = 94.0
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "Geschafft!"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Box"]
+layout_mode = 2
+text = "Text"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Box"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Button" type="Button" parent="Box"]
+custom_minimum_size = Vector2(110, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Weiter"
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.06, 1)

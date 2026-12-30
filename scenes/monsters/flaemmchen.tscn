@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/flaemmchen/flaemmchen_frames.tres" id="2_frames"]
+
+[node name="Flaemmchen" instance=ExtResource("1_base")]
+display_name = "Flämmchen"
+max_health = 18
+contact_damage = 2
+wissen_drop = 3
+coin_drop = 2
+movement = 1
+flies = true
+wander_speed = 18.0
+chase_speed = 42.0
+wander_radius = 30.0
+sight_range = 125.0
+reaction_time = 0.5
+leash_range = 200.0
+attack = 1
+attack_range = 100.0
+windup_time = 0.6
+recover_time = 2.0
+shot_count = 3
+shot_speed = 88.0
+shot_color = Color(1, 0.6, 0.25, 1)
+light_radius = 50.0
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -8)
+sprite_frames = ExtResource("2_frames")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -22.0
+offset_bottom = -18.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -28)

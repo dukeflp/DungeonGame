@@ -1,0 +1,21 @@
+# Godot-Cache (wird automatisch neu erzeugt)
+.godot/
+*.import.tmp
+
+# Fertige Builds
+build/*.apk
+build/*.aab
+build/*.idsig
+
+# Android-Gradle-Build (falls später aktiviert)
+android/
+
+# Schlüssel niemals einchecken
+*.keystore
+*.jks
+
+# Python-Cache der Hilfsskripte
+__pycache__/
+
+# Interne Planung, bleibt lokal
+docs/Spielkonzept.md

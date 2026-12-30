@@ -1,0 +1,528 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scenes/ui/floating_joystick.gd" id="2_joystick"]
+[ext_resource type="Script" path="res://scenes/ui/touch_button.gd" id="3_button"]
+[ext_resource type="Texture2D" path="res://assets/ui/bag.png" id="4_bag"]
+[ext_resource type="Texture2D" path="res://assets/items/wissen.png" id="5_wissen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/loot_card.tscn" id="6_loot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="7_inventory"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wissen.wav" id="8_wissen_sound"]
+
+[ext_resource type="Texture2D" path="res://assets/items/muenze.png" id="9_coin"]
+[ext_resource type="AudioStream" path="res://assets/sounds/coin.wav" id="10_coin_sound"]
+[ext_resource type="Script" path="res://scenes/ui/merchant_panel.gd" id="11_merchant"]
+[ext_resource type="Script" path="res://scenes/ui/wizard_panel.gd" id="12_wizard"]
+[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="13_pause"]
+[ext_resource type="Texture2D" path="res://assets/items/schluessel.png" id="14_key"]
+
+[ext_resource type="Script" path="res://scenes/ui/smith_panel.gd" id="15_smith"]
+[ext_resource type="Script" path="res://scenes/ui/map_panel.gd" id="16_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/karte.png" id="17_map_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.08, 0.06, 0.12, 0.78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin"]
+atlas = ExtResource("9_coin")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wissen"]
+atlas = ExtResource("5_wissen")
+region = Rect2(0, 0, 10, 10)
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="Root"]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_joystick")
+
+[node name="AttackButton" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -64.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"attack"
+icon = 1
+
+[node name="SpellButton1" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -48.0
+offset_right = -82.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"spell_1"
+icon = 2
+enabled = false
+
+[node name="SpellButton2" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -93.0
+offset_right = -68.0
+offset_bottom = -61.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"spell_2"
+icon = 2
+enabled = false
+
+[node name="SpellButton3" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -114.0
+offset_right = -24.0
+offset_bottom = -82.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"spell_3"
+icon = 2
+enabled = false
+
+[node name="Life" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 160.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Hearts" type="HBoxContainer" parent="Root/Life"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Shields" type="HBoxContainer" parent="Root/Life"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="MonsterLabel" type="Label" parent="Root"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 46.0
+offset_right = 120.0
+offset_bottom = 57.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Monster: 0 / 0"
+
+[node name="WissenRow" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 21.0
+offset_right = 80.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="Root/WissenRow"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_wissen")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/WissenRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Wissen: 0"
+
+[node name="CoinRow" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 33.0
+offset_right = 80.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="Root/CoinRow"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_coin")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/CoinRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.37, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Münzen: 0"
+
+[node name="KeyRow" type="HBoxContainer" parent="Root"]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 58.0
+offset_right = 90.0
+offset_bottom = 69.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="Root/KeyRow"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("14_key")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/KeyRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.37, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Schlüssel: 1"
+
+[node name="BossBar" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 4.0
+offset_right = 90.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/BossBar"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.75, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "Endgegner"
+horizontal_alignment = 1
+
+[node name="Back" type="ColorRect" parent="Root/BossBar"]
+layout_mode = 0
+offset_top = 13.0
+offset_right = 160.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.1, 0.9)
+
+[node name="Lag" type="ColorRect" parent="Root/BossBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 14.0
+offset_right = 1.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.7, 1)
+
+[node name="Fill" type="ColorRect" parent="Root/BossBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 14.0
+offset_right = 1.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.85, 0.25, 0.31, 1)
+
+[node name="Banner" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Banner"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Höhle"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Banner"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 25.0
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 9
+text = "Untertitel"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -66.0
+offset_top = 4.0
+offset_right = -40.0
+offset_bottom = 30.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &""
+icon = 6
+
+[node name="BagButton" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 30.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &""
+texture = ExtResource("4_bag")
+
+[node name="MapButton" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 37.0
+offset_right = -6.0
+offset_bottom = 63.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &""
+texture = ExtResource("17_map_icon")
+
+[node name="InfoLabel" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -12.0
+offset_right = 60.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.4)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_font_sizes/font_size = 9
+text = "v0.0.0"
+horizontal_alignment = 1
+
+[node name="Toast" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 34.0
+offset_right = 150.0
+offset_bottom = 46.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.12, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_toast")
+text = "Meldung"
+horizontal_alignment = 1
+
+[node name="LootCard" parent="Root" instance=ExtResource("6_loot")]
+layout_mode = 1
+
+[node name="InventoryPanel" parent="Root" instance=ExtResource("7_inventory")]
+layout_mode = 1
+
+[node name="MerchantPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("11_merchant")
+
+[node name="WizardPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("12_wizard")
+
+[node name="SmithPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("15_smith")
+
+[node name="MapPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("16_map")
+
+[node name="PauseMenu" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("13_pause")
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("10_coin_sound")
+volume_db = -12.0
+
+[node name="WissenSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("8_wissen_sound")
+volume_db = -12.0
+
+[node name="Defeat" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root/Defeat"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.02, 0.06, 0.65)
+
+[node name="Title" type="Label" parent="Root/Defeat"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Besiegt!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Defeat"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 2.0
+offset_right = 100.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+text = "Zurück zum Lagerfeuer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.06, 1)

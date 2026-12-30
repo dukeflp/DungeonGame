@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/schlange/schlange_frames.tres" id="2_frames"]
+
+[node name="Schlange" instance=ExtResource("1_base")]
+display_name = "Giftschlange"
+max_health = 20
+contact_damage = 2
+wissen_drop = 2
+coin_drop = 1
+wander_speed = 24.0
+chase_speed = 74.0
+wander_radius = 34.0
+sight_range = 78.0
+reaction_time = 0.3
+give_up_time = 3.0
+leash_range = 180.0
+attack_range = 34.0
+windup_time = 0.38
+lunge_speed = 230.0
+lunge_time = 0.17
+recover_time = 0.8
+hit_range = 13.0
+poison_on_hit = 4.0
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -7)
+sprite_frames = ExtResource("2_frames")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -21.0
+offset_bottom = -17.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -27)

@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/zyklop/zyklop_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(14, 8)
+
+[node name="Zyklop" instance=ExtResource("1_base")]
+display_name = "Zyklop"
+max_health = 46
+contact_damage = 4
+knockback_resistance = 0.75
+wissen_drop = 6
+coin_drop = 8
+wander_speed = 12.0
+chase_speed = 34.0
+wander_radius = 24.0
+sight_range = 100.0
+reaction_time = 0.8
+give_up_time = 4.0
+leash_range = 220.0
+attack = 2
+attack_range = 30.0
+windup_time = 0.8
+recover_time = 1.2
+slam_radius = 34.0
+hit_range = 18.0
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1.7, 1.2)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -15)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_body")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -38.0
+offset_bottom = -34.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -44)

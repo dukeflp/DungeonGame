@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/giant_slime/giant_slime_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_giant"]
+size = Vector2(34, 14)
+
+[node name="GiantSlime" instance=ExtResource("1_base")]
+display_name = "Riesenschleim"
+max_health = 60
+contact_damage = 4
+knockback_resistance = 0.85
+wissen_drop = 10
+coin_drop = 15
+movement = 1
+wander_speed = 8.0
+chase_speed = 26.0
+wander_radius = 20.0
+sight_range = 80.0
+reaction_time = 1.0
+give_up_time = 4.0
+leash_range = 130.0
+attack_range = 46.0
+windup_time = 0.7
+lunge_speed = 170.0
+lunge_time = 0.3
+recover_time = 1.1
+hit_range = 27.0
+hop_height = 9.0
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -1)
+scale = Vector2(3, 1.2)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("2_frames")
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_giant")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -38.0
+offset_bottom = -34.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -44)

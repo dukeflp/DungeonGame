@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/maulwurf/maulwurf_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/monsters/maulwurf.gd" id="3_script"]
+
+[node name="Maulwurf" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+display_name = "Maulwurf"
+max_health = 34
+contact_damage = 3
+knockback_resistance = 0.8
+wissen_drop = 3
+coin_drop = 2
+wander_speed = 18.0
+chase_speed = 58.0
+wander_radius = 30.0
+sight_range = 86.0
+reaction_time = 0.45
+give_up_time = 3.0
+leash_range = 170.0
+attack_range = 58.0
+windup_time = 0.85
+recover_time = 1.7
+slam_radius = 24.0
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -7)
+sprite_frames = ExtResource("2_frames")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -21.0
+offset_bottom = -17.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -27)

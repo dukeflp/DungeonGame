@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/campfire.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/props/camp/feuerstelle.png" id="2_pit"]
+[ext_resource type="Texture2D" path="res://assets/fx/flame.png" id="3_flame"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fire"]
+radius = 12.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_flame"]
+particles_animation = true
+particles_anim_h_frames = 12
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 0.72, 0.3, 0.4, 1, 0.5, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 110
+height = 90
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Campfire" type="StaticBody2D" groups=["spawn", "lichter"]]
+collision_layer = 9
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="Pit" type="Sprite2D" parent="."]
+position = Vector2(0, -11)
+texture = ExtResource("2_pit")
+
+[node name="Flames" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_flame")
+position = Vector2(0, -14)
+amount = 14
+texture = ExtResource("3_flame")
+lifetime = 0.7
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(6, 2)
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 14.0
+initial_velocity_max = 24.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_fire")

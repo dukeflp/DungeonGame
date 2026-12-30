@@ -1,0 +1,114 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/title_screen.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ui_equip.wav" id="2_select"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="3_theme"]
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="Dim" type="ColorRect" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.1, 0.5)
+
+[node name="Title" type="Label" parent="Menu"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme = ExtResource("3_theme")
+theme_override_colors/font_color = Color(1, 0.81, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "DungeonGame"
+horizontal_alignment = 1
+
+[node name="Box" type="VBoxContainer" parent="Menu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme = ExtResource("3_theme")
+theme_override_constants/separation = 6
+
+[node name="ContinueButton" type="Button" parent="Menu/Box"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+focus_mode = 0
+text = "Weiterspielen"
+
+[node name="NewButton" type="Button" parent="Menu/Box"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+focus_mode = 0
+text = "Neues Spiel"
+
+[node name="Row" type="HBoxContainer" parent="Menu/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SettingsButton" type="Button" parent="Menu/Box/Row"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Einstellungen"
+
+[node name="QuitButton" type="Button" parent="Menu/Box/Row"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Beenden"
+
+[node name="SaveInfo" type="Label" parent="Menu/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+text = "Gespeichert am Lagerfeuer"
+horizontal_alignment = 1
+
+[node name="Version" type="Label" parent="Menu"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -2.0
+grow_vertical = 0
+theme = ExtResource("3_theme")
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "v0"
+
+[node name="Fade" type="ColorRect" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.06, 1)
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("2_select")
+volume_db = -8.0

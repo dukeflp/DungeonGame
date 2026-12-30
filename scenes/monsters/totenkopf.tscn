@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/totenkopf/totenkopf_frames.tres" id="2_frames"]
+
+[node name="Totenkopf" instance=ExtResource("1_base")]
+display_name = "Totenkopf"
+max_health = 16
+contact_damage = 3
+knockback_resistance = 0.3
+wissen_drop = 3
+coin_drop = 2
+wander_speed = 18.0
+chase_speed = 40.0
+wander_radius = 36.0
+sight_range = 110.0
+reaction_time = 0.5
+leash_range = 220.0
+attack_range = 84.0
+windup_time = 0.6
+lunge_speed = 230.0
+lunge_time = 0.5
+recover_time = 1.1
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -8)
+sprite_frames = ExtResource("2_frames")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -22.0
+offset_bottom = -18.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -28)

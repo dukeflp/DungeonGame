@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/spells/frost_wave.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sounds/spell_ice.wav" id="2_sound"]
+
+[node name="FrostWave" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="CastSound" type="AudioStreamPlayer" parent="."]
+bus = &"Effekte"
+stream = ExtResource("2_sound")
+volume_db = -6.0
+autoplay = true

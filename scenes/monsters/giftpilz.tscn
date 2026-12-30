@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/giftpilz/giftpilz_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/monsters/giftpilz.gd" id="3_script"]
+
+[node name="Giftpilz" instance=ExtResource("1_base")]
+script = ExtResource("3_script")
+display_name = "Giftpilz"
+max_health = 26
+contact_damage = 1
+knockback_resistance = 1.0
+wissen_drop = 3
+coin_drop = 1
+sight_range = 44.0
+attack_range = 42.0
+windup_time = 0.65
+recover_time = 2.6
+poison_on_hit = 3.5
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -7)
+sprite_frames = ExtResource("2_frames")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -21.0
+offset_bottom = -17.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -27)

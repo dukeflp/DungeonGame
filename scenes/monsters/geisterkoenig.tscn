@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/monsters/monster.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/monsters/geisterkoenig/geisterkoenig_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/monsters/boss.gd" id="3_boss"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/irrlicht.tscn" id="4_minion"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(28, 14)
+
+[node name="Geisterkoenig" instance=ExtResource("1_base")]
+script = ExtResource("3_boss")
+minion = ExtResource("4_minion")
+display_name = "Geisterkönig"
+subtitle = "Herrscher der Tropfsteinhöhle"
+kind = 0
+max_health = 300
+contact_damage = 3
+knockback_resistance = 1.0
+wissen_drop = 20
+coin_drop = 25
+flies = true
+chase_speed = 44.0
+lunge_speed = 235.0
+lunge_time = 0.85
+hit_range = 25.0
+shot_speed = 74.0
+light_radius = 86.0
+
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(2.6, 1.4)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("2_frames")
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_body")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -54.0
+offset_bottom = -50.0
+
+[node name="Alert" parent="." index="4"]
+position = Vector2(0, -60)
